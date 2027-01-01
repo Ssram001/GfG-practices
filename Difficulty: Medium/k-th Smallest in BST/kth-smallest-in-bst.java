@@ -13,20 +13,20 @@ class Node {
 */
 
 class Solution {
-     public void inorder(Node root, ArrayList<Integer> arr) {
-        // code here
-        // ArrayList<Integer> arr = new ArrayList<>();
-        if(root == null) return;
-        inorder(root.left,arr);
-        arr.add(root.data);
-        inorder(root.right,arr);
-        
+    static int ans;
+    static int k2;
+    public void inorder(Node root){
+        if(root==null) return;
+        inorder(root.left);
+        k2--;
+        if(k2==0) ans = root.data;
+        inorder(root.right);
     }
     public int kthSmallest(Node root, int k) {
         // code here
-        ArrayList<Integer> arr = new ArrayList<>();
-        inorder(root,arr);
-        if(arr.size()<k) return -1;
-        return arr.get(k-1);
+        k2=k;
+        ans=-1;
+        inorder(root);
+        return ans;
     }
 }
